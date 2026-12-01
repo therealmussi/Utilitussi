@@ -10,6 +10,8 @@ export type CurrencyCode =
   | 'NOK'
   | 'DKK'
   | 'PLN'
+  | 'CZK'
+  | 'HUF'
 
 export type Continent =
   | 'Europe'

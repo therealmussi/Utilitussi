@@ -139,6 +139,16 @@ describe('dataset integrity', () => {
       expect(FALLBACK_RATES.rates[city.currency]).toBeDefined()
     }
   })
+  it('dataset contains at least 30 cities, all with unique ids', () => {
+    expect(CITIES.length).toBeGreaterThanOrEqual(30)
+    const ids = new Set(CITIES.map((c) => c.id))
+    expect(ids.size).toBe(CITIES.length)
+  })
+  it('country codes are valid two-letter codes (used for flag rendering)', () => {
+    for (const city of CITIES) {
+      expect(city.countryCode).toMatch(/^[A-Z]{2}$/)
+    }
+  })
   it('Turin → Geneva example behaves as documented', () => {
     const turin = cityById('turin')!
     const geneva = cityById('geneva')!

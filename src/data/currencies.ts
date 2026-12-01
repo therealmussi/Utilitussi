@@ -20,6 +20,8 @@ export const SUPPORTED_CURRENCIES: CurrencyMeta[] = [
   { code: 'NOK', label: 'Norwegian Krone', symbol: 'kr', locale: 'nb-NO', decimals: 0 },
   { code: 'DKK', label: 'Danish Krone', symbol: 'kr', locale: 'da-DK', decimals: 0 },
   { code: 'PLN', label: 'Polish Złoty', symbol: 'zł', locale: 'pl-PL', decimals: 0 },
+  { code: 'CZK', label: 'Czech Koruna', symbol: 'Kč', locale: 'cs-CZ', decimals: 0 },
+  { code: 'HUF', label: 'Hungarian Forint', symbol: 'Ft', locale: 'hu-HU', decimals: 0 },
 ]
 
 export function currencyMeta(code: CurrencyCode): CurrencyMeta {
@@ -31,35 +33,37 @@ export function currencyMeta(code: CurrencyCode): CurrencyMeta {
 /**
  * Fallback exchange rates, base EUR, retrieved from the public
  * ExchangeRate-API open endpoint (https://open.er-api.com) on
- * 2026-11-24 (time_last_update_utc of the API response).
+ * 2026-12-01 (time_last_update_utc of the API response).
  *
  * The application attempts a live refresh at runtime; these static rates are
  * only used when no network is available, so the tool never fabricates rates.
  */
 export const FALLBACK_RATES: ConvertedRates = {
   base: 'EUR',
-  referenceDate: '2026-11-24',
+  referenceDate: '2026-12-01',
   provider: 'exchangerate-api.com (open endpoint, static fallback)',
   live: false,
   rates: {
     EUR: 1,
-    USD: 1.092139,
-    GBP: 0.837008,
-    CHF: 0.918726,
-    CAD: 1.567622,
-    AUD: 1.648682,
-    JPY: 173.68323,
-    SEK: 11.211093,
-    NOK: 10.731434,
-    DKK: 7.474858,
-    PLN: 4.45031,
-    SGD: 1.409174,
-    ZAR: 19.016413,
-    BRL: 6.531558,
-    KRW: 1470.056377,
-    INR: 101.47522,
-    AED: 4.010786,
-    MXN: 20.93401,
-    NZD: 2.00264,
+    USD: 1.089013,
+    GBP: 0.834737,
+    CHF: 0.915725,
+    CAD: 1.554384,
+    AUD: 1.646527,
+    JPY: 173.836707,
+    SEK: 11.21534,
+    NOK: 10.708456,
+    DKK: 7.473605,
+    PLN: 4.467621,
+    CZK: 24.394506,
+    HUF: 369.550135,
+    SGD: 1.40576,
+    ZAR: 18.927199,
+    BRL: 6.055736,
+    KRW: 1447.292455,
+    INR: 100.464655,
+    AED: 3.999389,
+    MXN: 21.436107,
+    NZD: 2.005439,
   },
 }
