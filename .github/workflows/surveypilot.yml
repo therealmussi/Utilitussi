@@ -1,0 +1,29 @@
+name: CI — SurveyPilot
+
+on:
+  push:
+    branches: ["**"]
+    paths: ["apps/surveypilot/**"]
+  pull_request:
+    paths: ["apps/surveypilot/**"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/surveypilot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: apps/surveypilot/requirements.txt
+      - name: Install GUI system libraries
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libgl1 libegl1 libxkbcommon0
+      - run: pip install -r requirements.txt
+      - name: Headless smoke test
+        run: python tests/test_smoke.py
+        env:
+          QT_QPA_PLATFORM: offscreen
